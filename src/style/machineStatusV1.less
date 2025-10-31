@@ -1,0 +1,702 @@
+.dashboard-container {
+  width: 100%;
+  max-width: 1920px;
+  height: 100vh;
+  /* 使用vh单位设置高度 */
+  background-image: url("../static/dynamic-screen/container-bg.png");
+  background-size: 100% 100%;
+  overflow: hidden;
+
+  .dashboard-header {
+    width: 100%;
+    height: 5.4167vh;
+    /* 104px转换为vh: 104/1920*100 ≈ 5.4167vh */
+    background-image: url("../static/dynamic-screen/header-bg.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    position: relative;
+    text-align: center;
+
+    .header__logo {
+      position: absolute;
+      width: 8.9583vw;
+      /* 172px转换为vw: 172/1920*100 ≈ 8.9583vw */
+      height: 2.7083vh;
+      /* 52px转换为vh: 52/1920*100 ≈ 2.7083vh */
+      top: 50%;
+      margin-top: -1.3542vh;
+      /* -26px转换为vh */
+      left: 1.25vw;
+      /* 24px转换为vw */
+      object-fit: scale-down;
+    }
+
+    .header__title {
+      font-weight: 900;
+      font-size: 1.1vw;
+      /* 36px转换为vw */
+      line-height: 2.6042vh;
+      /* 50px转换为vh */
+      color: #ffffff;
+      letter-spacing: 0.05em;
+      position: relative;
+      top: 11.54%;
+    }
+
+    .header__current-time {
+      color: #c5e5ec;
+      letter-spacing: 0.05em;
+      position: absolute;
+      cursor: pointer;
+      top: 25%;
+      right: 12%;
+      font-size: 0.8333vw;
+      /* 16px转换为vw */
+      font-family: PingFang SC-Bold, PingFang SC;
+    }
+
+    .header__group {
+      position: absolute;
+      top: 50%;
+      right: 1.25vw;
+      /* 24px转换为vw */
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+
+      .header__group-icons {
+        width: 3.125vw;
+        /* 60px转换为vw */
+        height: 1.0417vh;
+        /* 20px转换为vh */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        img {
+          cursor: pointer;
+        }
+      }
+
+      .header__group-time {
+        margin-right: 0.8333vw;
+        /* 16px转换为vw */
+        text-align: left;
+
+        .header__group-time-top {
+          font-weight: 500;
+          font-size: 1.0417vw;
+          /* 20px转换为vw */
+          color: #13ddf8;
+        }
+
+        .header__group-time-foot {
+          font-weight: 500;
+          font-size: 0.7292vw;
+          /* 14px转换为vw */
+          color: #13ddf8;
+        }
+      }
+    }
+  }
+
+  .dashboard-main {
+    width: 100%;
+    // height: calc(100vh - 5.4167vh); /* 使用vh计算高度 */
+    height: 100%;
+    /* 使用vh计算高度 */
+    position: relative;
+    overflow-y: auto;
+  }
+}
+
+.dashboard-main {
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 1.25vw;
+  /* 24px转换为vw */
+  height: 100vh;
+
+  .main__left {
+    display: inline-block;
+    vertical-align: top;
+    height: 100%;
+
+    .left__item {
+      width: 23.4375vw;
+      /* 450px转换为vw */
+      // height: 15.2604vh; /* 293px转换为vh */
+      height: 30%;
+      /* 293px转换为vh */
+      background-image: url("../static/dynamic-screen/left-bg.png");
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      padding: 0.3646vw 0.3125vw 0.3125vw;
+      /* 7px、6px转换为vw */
+
+      .left__item-title {
+        height: 3.125vh;
+        /* 60px转换为vh */
+        line-height: 3.125vh;
+        font-weight: 700;
+        font-size: 0.8333vw;
+        /* 16px转换为vw */
+        color: #13ddf8;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5vw;
+        
+        .update-time {
+          font-size: 0.625vw;
+          color: #c5e5ec;
+          font-weight: 400;
+          opacity: 0.8;
+        }
+      }
+
+      .left__item-box {
+        margin-top: 1vh;
+        height: 22.1823vh;
+        /* 234px转换为vh */
+
+        .list__title {
+          height: 3vh;
+          /* 44px转换为vh */
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 0.5vw;
+
+          .list__item {
+            height: 100%;
+            line-height: 3vh;
+            font-weight: 700;
+            font-size: 0.7292vw; /* 调整为14px，与内容字体大小一致 */
+            color: #13ddf8;
+            text-align: center;
+            display: inline-block;
+            width: 33.333%; /* 修改为33.333%以支持三列显示，与数据列保持一致 */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+          
+          /* 为表头添加特殊对齐样式，与数据列保持一致 */
+          .list__item:first-child {
+            text-align: left;
+            padding-left: 0.5vw;
+          }
+          
+          .list__item:last-child {
+            text-align: right;
+            padding-right: 0.5vw;
+          }
+        }
+        
+        /* 实时数据部分的表头样式（6列） */
+        .list__title.real-time-data {
+          .list__item {
+            width: 16.6667%; /* 6列布局 */
+            font-size: 0.625vw; /* 调整为12px，确保6列显示时文字不重叠 */
+          }
+        }
+
+        .item__box {
+          height: 20vh;
+          // height: 9.8958vh;
+          /* 190px转换为vh */
+
+          overflow: hidden;
+
+          .list__items {
+            // height: auto;
+            // height: 100px;
+            // height: 9.8958vh;
+
+            .list__item {
+              text-align: center;
+              color: #c5e5ec;
+              height: 3vh;
+              /* 44px转换为vh */
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: 0 0.5vw;
+
+              div {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: inline-block;
+                width: 33.333%; /* 修改为33.333%以支持三列显示 */
+                height: 100%;
+                line-height: 3vh;
+                font-size: 0.7292vw; /* 调整为14px，确保三列显示时文字不重叠 */
+                /* 14px转换为vw */
+                text-align: center;
+                vertical-align: middle;
+              }
+              
+              /* 为报警信息添加特殊样式 */
+              div:first-child {
+                text-align: left;
+                padding-left: 0.5vw;
+              }
+              
+              div:last-child {
+                text-align: right;
+                padding-right: 0.5vw;
+              }
+            }
+            
+            /* 实时数据部分的数据项样式（6列） */
+            &.real-time-data {
+              .list__item {
+                div {
+                  width: 16.6667%; /* 6列布局 */
+                  font-size: 0.625vw; /* 调整为12px，确保6列显示时文字不重叠 */
+                }
+              }
+            }
+
+            .list__item:nth-of-type(odd) {
+              background-color: #284470;
+            }
+            
+            /* 添加无报警状态的样式 */
+            .list__item:only-child {
+              background-color: rgba(40, 68, 112, 0.6);
+              color: #00ffff;
+              font-style: italic;
+            }
+          }
+        }
+        
+        /* 加载指示器样式 */
+        .loading-indicator {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height: 20vh;
+          color: #13ddf8;
+          font-size: 0.8333vw;
+          
+          .loading-spinner {
+            width: 2vw;
+            height: 2vw;
+            border: 0.2vw solid rgba(19, 221, 248, 0.3);
+            border-top: 0.2vw solid #13ddf8;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1vh;
+          }
+          
+          @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+          }
+        }
+      }
+    }
+  }
+
+  .main__center {
+    display: inline-block;
+    vertical-align: top;
+    margin: 0 1.223vw;
+    /* 23.5px转换为vw */
+    height: 100%;
+
+    .center__top {
+      width: 48.177vw;
+      /* 925px转换为vw */
+      height: 31.7708vh;
+      /* 610px转换为vh */
+
+      .center__summary {
+        width: 100%;
+        height: 4.1146vh;
+        /* 79px转换为vh */
+
+        .center__status {
+          display: inline-flex;
+          vertical-align: top;
+          width: 20%;
+          height: 8.125vh;
+          /* 60px转换为vh */
+
+          .status__desc {
+            margin-left: 0.8854vw;
+            /* 17px转换为vw */
+            color: #00ffff;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            /* 14px转换为vw */
+
+            > .status__title {
+              font-size: 1.2vw;
+              /* 14px转换为vw */
+              line-height: 1.2vw;
+            }
+
+            > .status__summary {
+              // font-size: 2.1875vw;
+              font-size: 1.6vw;
+              /* 42px转换为vw */
+              // line-height: 1.2vh;
+              /* 32px转换为vh */
+              line-height: 3.5vh;
+            }
+          }
+        }
+      }
+
+      .center__monitor {
+        // margin: 5.3958vh 0.3125vw 0;
+        margin-top: 8.5958vh;
+        /* 46px、6px转换为vh和vw */
+        width: 47.552vw;
+        /* 913px转换为vw */
+        height: 39.2604vh;
+        // height: 913px;
+        /* 485px转换为vh */
+        background: rgba(28, 50, 84, 0.3);
+        border: 1px solid #28446d;
+
+        .monitor__title {
+          line-height: 1.3021vh;
+          margin-top: 1vh;
+          /* 25px转换为vh */
+          font-size: 0.9375vw;
+          /* 18px转换为vw */
+          font-weight: 400;
+          color: #fff;
+          padding: 0.625vh 0 0.8333vh 1.0938vw;
+          /* 12px、16px、21px转换为vh和vw */
+        }
+
+        .monitor__box {
+          width: 46.3542vw;
+          /* 890px转换为vw */
+          height: 33.7031vh;
+          /* 418px转换为vh */
+          margin: 0 auto;
+          overflow: hidden;
+          background: rgba(28, 50, 84, 0.7);
+          border: 1px dashed #3e6094;
+          padding: 1.25vh 1.3021vw;
+          /* 24px、25px转换为vh和vw */
+
+          .status-back-img {
+            background-color: red;
+            height: 100%;
+            width: 100%;
+            background-image: url("../img/at.png");
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            color: #03dd82;
+          }
+
+          .monitor__list {
+            height: auto;
+
+            .monitor__item {
+              /* 防止内容撑开 */
+              display: inline-flex;
+              width: 8.3333vw;
+              /* 160px转换为vw */
+              height: 8.2865vh;
+              /* 91.95px转换为vh */
+              justify-content: center;
+              align-items: center;
+              font-weight: 700;
+              font-size: 0.8333vw;
+              /* 16px转换为vw */
+              margin-bottom: 0.7292vh;
+              margin-left: 0.45vh;
+              margin-right: 0.45vh;
+              /* 14px转换为vh */
+            }
+
+            .status-run {
+              background-image: url("../static/dynamic-screen/run-bg.png");
+              background-position: center center;
+              background-repeat: no-repeat;
+              background-size: 100% 100%;
+              color: #03dd82;
+            }
+
+            .status-debug {
+              background-image: url("../static/dynamic-screen/debug-bg.png");
+              background-position: center center;
+              background-repeat: no-repeat;
+              background-size: 100% 100%;
+              color: #5b8ff9;
+            }
+
+            .status-free {
+              background-image: url("../static/dynamic-screen/free-bg.png");
+              background-position: center center;
+              background-repeat: no-repeat;
+              background-size: 100% 100%;
+              color: #ffa33c;
+            }
+
+            .status-error {
+              background-image: url("../static/dynamic-screen/error-bg.png");
+              background-position: center center;
+              background-repeat: no-repeat;
+              background-size: 100% 100%;
+              color: #ff1938;
+            }
+
+            .status-close {
+              background-image: url("../static/dynamic-screen/close-bg.png");
+              background-position: center center;
+              background-repeat: no-repeat;
+              background-size: 100% 100%;
+              color: #dedede;
+            }
+
+            .monitor__split {
+              width: 100%;
+              height: 1.0417vh;
+              /* 20px转换为vh */
+              background: #2b4b7b;
+              border-radius: 2px;
+              margin-bottom: 0.7292vh;
+              /* 14px转换为vh */
+            }
+
+            .monitor__footer {
+              width: 100%;
+              height: 6.25vh;
+              /* 120px转换为vh */
+            }
+          }
+        }
+      }
+    }
+
+    .center__foot {
+      width: 48.177vw;
+      /* 925px转换为vw */
+      // height: 15.2604vh;
+      height: 35.6804vh;
+      margin-top: 23vh;
+      /* 293px转换为vh */
+      background-image: url("../static/dynamic-screen/foot-bg.png");
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      padding: 0.3646vw 0.3125vw 0.3125vw;
+      /* 7px、6px转换为vw */
+
+      .center__foot-title {
+        font-weight: 500;
+        font-size: 1.0417vw;
+        /* 20px转换为vw */
+        color: #fff;
+        height: 5.3958vh;
+        /* 46px转换为vh */
+        line-height: 5.3958vh;
+        margin-left: 0.8333vw;
+        /* 16px转换为vw */
+      }
+
+      .center__foot-box {
+        // height: 12.1823vh;
+        // height: 100%;
+        height: 29vh;
+
+        /* 234px转换为vh */
+      }
+    }
+  }
+
+  .main__right {
+    display: inline-block;
+    vertical-align: top;
+
+    height: 100%;
+
+    .right__item {
+      width: 23.4375vw;
+      /* 450px转换为vw */
+      height: 43.9417vh;
+      /* 452px转换为vh */
+      background-image: url("../static/dynamic-screen/right-bg.png");
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      padding: 0.3646vw 0.3125vw 0.3125vw;
+      /* 7px、6px转换为vw */
+
+      .right__item-title {
+        font-weight: 500;
+        font-size: 1.0417vw;
+        /* 20px转换为vw */
+        color: #fff;
+        height: 4vh;
+        /* 46px转换为vh */
+        line-height: 4vh;
+        margin-left: 0.8333vw;
+        /* 16px转换为vw */
+      }
+
+      .right__item-box {
+        height: 37.4792vh;
+        margin-top: 1vh;
+        /* 393px转换为vh */
+
+        .list__title {
+          height: 3vh;
+          /* 44px转换为vh */
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 0.5vw;
+
+          .list__item {
+            height: 100%;
+            line-height: 3vh;
+            font-weight: 700;
+            font-size: 0.7292vw; /* 调整为14px，与内容字体大小一致 */
+            color: #13ddf8;
+            text-align: center;
+            display: inline-block;
+            width: 33.333%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+          
+          /* 为表头添加特殊对齐样式，与数据列保持一致 */
+          .list__item:first-child {
+            text-align: left;
+            padding-left: 0.5vw;
+          }
+          
+          .list__item:last-child {
+            text-align: right;
+            padding-right: 0.5vw;
+          }
+        }
+
+        .item__box {
+          // height: 18.1042vh;
+          height: 35.1042vh;
+          // height: 20vh;
+
+          /* 349px转换为vh */
+          overflow: hidden;
+
+          .list__items {
+            // height: auto;
+
+            .list__item {
+              text-align: center;
+              color: #c5e5ec;
+              height: 3vh;
+              /* 44px转换为vh */
+
+              div {
+                white-space: nowrap;
+                overflow-x: auto;
+                display: inline-block;
+                width: 33.333%;
+                height: 100%;
+                line-height: 3vh;
+                font-size: 0.7292vw;
+                /* 14px转换为vw */
+
+                span {
+                  display: inline-block;
+                  vertical-align: middle;
+                }
+
+                .status-dot {
+                  width: 0.4167vw;
+                  /* 8px转换为vw */
+                  height: 0.4167vw;
+                  /* 8px转换为vw */
+                  border-radius: 50%;
+                  margin-right: 0.2083vw;
+                  /* 4px转换为vw */
+                }
+
+                .dot-status0 {
+                  background-color: #dedede;
+                }
+
+                .dot-status1 {
+                  background-color: #03dd82;
+                }
+
+                .dot-status2 {
+                  background-color: #5b8ff9;
+                }
+
+                .dot-status3 {
+                  background-color: #ffa33c;
+                }
+
+                .dot-status4 {
+                  background-color: #ff1938;
+                }
+              }
+
+              .status-text0 {
+                color: #dedede;
+              }
+
+              .status-text1 {
+                color: #03dd82;
+              }
+
+              .status-text2 {
+                color: #5b8ff9;
+              }
+
+              .status-text3 {
+                color: #ffa33c;
+              }
+
+              .status-text4 {
+                color: #ff1938;
+              }
+            }
+
+            .list__item:nth-of-type(odd) {
+              background-color: #284470;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .h-100 {
+    height: 100%;
+  }
+
+  .mb-24 {
+    margin-bottom: 1.25vw;
+    /* 24px转换为vw */
+  }
+
+  .mr-10 {
+    margin-right: 0.5208vw;
+    /* 10px转换为vw */
+  }
+}

@@ -1,0 +1,622 @@
+@import '~view-ui-plus/src/styles/index.less';
+
+// Here are the variables to cover, such as:
+// @primary-color: #535A6D;
+@primary-color: #181818;
+
+
+// 全局样式----------------------------
+
+:root {
+  // --modal-header-bg-color: #077CE5;
+  --modal-header-bg-color: @primary-color; //全局通用背景色
+  --select-tabs: #464646; //选中列表的样式
+  // --modal-header-bg-color2: rgba(7, 124, 229, 0.7);
+}
+
+
+
+
+
+// 页面整体样式
+.page {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  .header {
+    // width: 1308px;
+    width: 100%;
+    // min-width: 1308px;
+    min-height: 150px;
+    height: auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow-x: auto;
+    // overflow-y: auto;
+    min-width: 1000px !important;
+    padding: 20px;
+
+
+    .Seach-Line {
+      width: 100%;
+      min-height: 50%;
+      margin-bottom: 20px;
+      // padding-top: 20px;
+      float: left;
+
+      // background-color: red;
+    }
+
+    .Button-Line {
+      width: 100%;
+      // min-height: 50%;
+      // min-height: 300px;
+      float: left;
+      position: relative;
+
+      .expand-collapse-btn {
+        position: absolute;
+        right: 0; // 贴右
+        top: 50%; // 垂直居中
+        transform: translateY(-50%);
+      }
+    }
+
+  }
+
+  .body {
+    width: 100%;
+    // width: 1308px;
+    height: 80%;
+
+    // height: 70%;
+    // height: auto;
+    // height: auto;
+    // height: auto;
+    // min-height: 730px;
+    // height: 730px;
+    // max-height: 83%;
+    overflow: auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding-bottom: 50px;
+
+    .body-footer {
+      width: 100%;
+      height: 70px;
+      background-color: #ffffff;
+      // background-color: red;
+    }
+  }
+
+
+  .header_base {
+    width: 100%;
+    min-height: 150px;
+    height: auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow-x: auto;
+    // min-width: 1000px !important;
+    padding: 20px;
+    box-sizing: border-box;
+
+    // 搜索行容器（核心优化区域）
+    .Seach-Line {
+      width: 100%;
+      min-height: auto;
+      // margin-bottom: 20px;
+      padding: 10px 0;
+      display: flex;
+      flex-wrap: wrap; // 宽度不足时自动换行
+      align-items: center;
+      gap: 15px; // 搜索项间距（替代margin-left）
+      box-sizing: border-box;
+
+      // 普通搜索项
+      .filter_base {
+        flex: 1; // 自适应分配宽度
+        min-width: 200px; // 最小宽度限制（避免过窄）
+        max-width: 250px; // 最小宽度限制（避免过窄）
+        margin: 0; // 清除原有margin
+        display: flex;
+        align-items: center;
+        gap: 8px; // label与输入框间距
+        box-sizing: border-box;
+
+        label {
+          width: 80px;
+          text-align: right;
+          flex-shrink: 0; // 禁止收缩，确保文字完整显示
+          font-size: 12px;
+        }
+
+        Input {
+          flex: 1; // 输入框占满剩余宽度
+          min-width: 100px; // 输入框最小宽度
+        }
+      }
+
+      // 日期选择器项
+      .filterTime_base {
+        flex: 1; // 自适应分配宽度
+        min-width: 280px; // 日期选择器最小宽度
+        max-width: 365px; // 最小宽度限制（避免过窄）
+        margin: 0; // 清除原有margin
+        display: flex;
+        align-items: center;
+        gap: 8px; // label与选择器间距
+        box-sizing: border-box;
+
+        label {
+          width: 80px;
+          text-align: right;
+          flex-shrink: 0;
+          font-size: 12px;
+        }
+
+        .ivu-date-picker {
+          flex: 1; // 日期选择器占满剩余宽度
+        }
+      }
+    }
+
+    // 按钮行
+    .Button-Line {
+      width: 100%;
+      float: left;
+      position: relative;
+      padding-right: 120px;
+      box-sizing: border-box;
+      margin-top: 10px;
+
+      .filter-button {
+        display: flex;
+        gap: 8px;
+
+        .expand-collapse-btn {
+          position: absolute;
+          right: 0;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+      }
+    }
+  }
+
+  .body_base {
+    width: 100%;
+    height: 80%;
+    overflow: auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-sizing: border-box;
+
+    .body-footer {
+      width: 100%;
+      height: 70px;
+      background-color: #ffffff;
+    }
+  }
+
+  // 分页样式
+  .page_paging {
+    height: 50px;
+    float: right;
+    // margin: 20px;
+    // margin-top: 10px;
+    // margin-bottom: 10px;
+
+    padding: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    overflow: hidden;
+    margin: 20px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    .pages {
+      float: right;
+    }
+  }
+}
+
+
+
+
+.filter_base {
+  float: left;
+  margin-top: 15px;
+  margin-left: 20px;
+
+  width: 220px;
+  height: 90%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  label {
+    width: 120px;
+    text-align: right;
+
+    font-size: 12px;
+  }
+
+  Input {
+    width: 140px;
+  }
+
+}
+
+.seach_button_base {
+  height: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 15px;
+  margin-left: 20px;
+
+  Button {
+    margin-left: 20px;
+  }
+
+}
+
+.filterTime_base {
+  float: left;
+  margin-left: 20px;
+
+  width: auto;
+  height: 90%;
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  label {
+    width: 120px;
+    text-align: right;
+    font-size: 12px;
+  }
+
+  Input {
+    // width: 200px;
+  }
+
+
+}
+
+// 全局 小样式 高度
+.ivu-input-small {
+  height: 22px;
+
+
+}
+
+
+// 弹窗通用样式
+.modal-body-line {
+  height: 50px;
+  width: 100%;
+
+
+  .modal-filter {
+    width: 300px;
+    float: left;
+    display: flex;
+    justify-content: center;
+    /* 水平居中 */
+    align-items: center;
+    /* 垂直居中 */
+
+
+    label {
+      font-size: 12px;
+      width: 150px;
+      text-align: right;
+    }
+
+    .modal-Inputs {
+      width: 160px;
+    }
+
+
+
+  }
+
+}
+
+.ivu-input-number-input,
+.ivu-btn-primary,
+.ivu-btn-success,
+.ivu-btn-warning,
+.ivu-btn-primary,
+.ivu-icon-md-close-circle,
+.ivu-btn-error {
+  // background-color: #535A6D !important;  //按钮全局样式
+  border: none !important;
+  font-size: 12px !important;
+}
+
+// tabel表样式
+.tableClass {
+  // min-width: 600px;
+  // overflow-x: auto;
+  // border-left: 1px solid #dcdee2;
+  // border-right: 1px solid #dcdee2;
+  // overflow: hidden;
+  overflow-x: auto;
+  overflow-y: auto;
+
+
+
+  .ivu-table th {
+    background-color: var(--modal-header-bg-color);
+    // background-color: #F8F8F9;
+    // color: black;
+    color: #ffffff;
+  }
+
+  .ivu-table td,
+  .ivu-table th {
+    border-bottom: none;
+  }
+
+  .ivu-table td {
+    height: 40px;
+    line-height: 40px;
+  }
+
+  .ivu-table .ivu-table-body tr:nth-child(even) td,
+  .ivu-table .ivu-table-fixed-body tr:nth-child(even) td {
+    background: #f5f6f7;
+    // background-color: var(--modal-header-bg-color);
+  }
+
+  .ivu-table-row-highlight td,
+  .ivu-table-row-highlight.ivu-table-row-hover td {
+    // opacity: 0.3; /* 设置透明度为 0.3 */
+    // background-color: var(--modal-header-bg-color);
+    // background-color: #fff;
+
+    color: #fff;
+  }
+
+  .ivu-table-fixed {
+    margin-bottom: 10px !important;
+    height: auto !important;
+  }
+
+  .ivu-table-fixed-right {
+    margin-bottom: 10px !important;
+    height: auto !important;
+  }
+
+  ::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+
+
+
+/* 对话框样式 */
+.ivu-modal {
+  margin-top: -20px;
+
+  /*宽度自适应*/
+  /* width: -moz-min-content; */
+  /* width: -webkit-min-content; */
+  /* width: min-content; */
+  /* width:800px!important; */
+  .ivu-modal-header {
+    height: 53px;
+    padding: 16px 25px;
+    background-color: var(--modal-header-bg-color);
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+
+    .ivu-modal-header-inner,
+    span {
+      color: #fff;
+    }
+  }
+
+  .ivu-modal-close {
+    right: 16px;
+    top: 11px;
+
+    .ivu-icon-ios-close {
+      color: #fff;
+    }
+  }
+
+  .ivu-modal-body {
+    padding: 30px 30px 30px 30px;
+    overflow: visible;
+
+    .modal-rightPadding {
+      padding-right: 40px;
+    }
+  }
+
+  .ivu-modal-footer {
+    padding: 17px 20px;
+  }
+
+  /*上传图片 上传文件*/
+  .uploadMax {
+    width: 155px;
+    height: 155px;
+    border: 3px dashed #ddd;
+    border-radius: 5px;
+    display: block;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+
+    img {
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    input {
+      position: absolute;
+      top: 0px;
+      left: 0px;
+      opacity: 0;
+      width: 155px;
+      height: 155px;
+      cursor: pointer;
+    }
+  }
+}
+
+
+
+
+.bottom-list-item-left-yq {
+  width: 12px;
+  height: 12px;
+  border-radius: 12px;
+  // background-color: #E7E9EB;
+  background-color: var(--modal-header-bg-color) !important;
+}
+
+.page-right-body-items {
+  width: 96%;
+  height: 80%;
+  background-color: #f2f4f6;
+  // color: ;
+  text-align: center;
+  border-radius: 5px;
+
+  display: flex;
+  /* 使用 flex 布局 */
+  justify-content: center;
+  /* 水平居中 */
+  align-items: center;
+  /* 垂直居中 */
+  // background-color: blue;
+}
+
+.page-right-body-items:hover {
+  background-color: var(--modal-header-bg-color);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+
+
+// 滚动条大小
+::-webkit-scrollbar {
+  height: 12px;
+  width: 5px;
+}
+
+//滚动条颜色
+::-webkit-scrollbar-thumb {
+  background-color: #cfcfd4;
+}
+
+// 轨道颜色
+::-webkit-scrollbar-track {
+  background-color: transparent;
+  background-color: #f4eeee;
+}
+
+
+// 表格选中
+.ivu-table-body tr.ivu-table-row-highlight td {
+  background-color: var(--select-tabs) !important;
+
+
+}
+
+// 👉 固定列（左、右）也加一遍
+.ivu-table-fixed-body tr.ivu-table-row-highlight td,
+.ivu-table-fixed-right-body tr.ivu-table-row-highlight td {
+  background-color: var(--select-tabs) !important;
+
+  
+}
+
+
+
+// 菜单栏背景色
+.Sider {
+  background-color: var(--modal-header-bg-color) !important;
+
+
+}
+
+// 菜单栏选中
+@layer high-priority {
+  .ivu-menu-item.ivu-menu-item-active.ivu-menu-item-selected {
+    // background-color: var(--modal-header-bg-color) !important;
+    background-color: none !important;
+
+    opacity: 1;
+
+  }
+}
+
+/* 选择器字体大小 */
+.ivu-btn-default,
+.ivu-radio-group-item,
+.ivu-input,
+.ivu-cascader-menu .ivu-cascader-menu-item,
+.ivu-cascader .ivu-input,
+.ivu-cascader-menu-item,
+.ivu-cascader-label,
+.ivu-radio-wrapper .ivu-select-item,
+.ivu-select-input,
+.ivu-select-placeholder,
+.ivu-select-dropdown,
+.ivu-select-item-selected,
+.ivu-select-item,
+.ivu-select-selected-value {
+  font-size: 12px !important;
+}
+
+.ivu-select-dropdown .ivu-select-item {
+  //   font-size: 12px;
+}
+
+// tab栏
+// :deep(.ivu-tabs-nav .ivu-tabs-tab:hover) {
+//     color: var(--modal-header-bg-color) ;
+// }
+// tab栏
+.ivu-tabs-nav .ivu-tabs-tab:hover {
+
+  color: var(--modal-header-bg-color);
+}
+
+// tab栏
+.ivu-tabs-nav .ivu-tabs-tab:hover {
+  color: var(--modal-header-bg-color);
+}
+
+// 按钮全局
+.ivu-btn-primary,
+.ivu-btn-success,
+.ivu-btn-warning,
+.ivu-btn-primary,
+.ivu-icon-md-close-circle,
+.ivu-btn-error {
+  //   background-color: #535A6D !important;
+  // background-color: var(--modal-header-bg-color) !important;
+  border: none !important;
+  font-size: 12px !important;
+}
+
+
+
+
+//---全局样式结束
